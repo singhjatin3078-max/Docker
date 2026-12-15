@@ -1,0 +1,38 @@
+services:
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile-backend
+
+    hostname: backend-host
+
+    ports:
+      - "5000:5000"
+
+    networks:
+      - ares-network
+
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile-frontend
+
+    hostname: frontend-host
+
+    environment:
+      BACKEND_URL: http://backend:5000
+
+    ports:
+      - "3000:3000"
+
+    depends_on:
+      - backend
+
+    networks:
+      - ares-network
+
+
+networks:
+  ares-network: {}
